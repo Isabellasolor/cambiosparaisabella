@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambios Isabella - Compra y Venta de Divisas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Cambios Isabella</h1>
+                    <p>Más seguridad, más confianza, más para ti</p>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link active">INICIO</a></li>
+                    <li><a href="#nuestra-empresa" class="nav-link">NOSOTROS</a></li>
+                    <li><a href="#noticias" class="nav-link">NOTICIAS</a></li>
+                    <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Compra y Venta de Divisas</h2>
+            <p>Servicio profesional y seguro en zona de frontera</p>
+        </div>
+    </section>
+
+    <!-- Tasas del Día -->
+    <section class="tasas-section">
+        <div class="container">
+            <h2 class="section-title">TASA DEL DÍA</h2>
+            <div class="tasas-info">
+                <p id="fecha-actual"></p>
+                <button class="btn-refresh" onclick="actualizarPrecios()">
+                    <i class="fas fa-sync-alt"></i> Actualizar Precios
+                </button>
+            </div>
+            <div class="tasas-table-container">
+                <table class="tasas-table">
+                    <thead>
+                        <tr>
+                            <th>DIVISA</th>
+                            <th>COMPRA</th>
+                            <th>VENTA</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasas-body">
+                        <tr>
+                            <td><strong>PESO COLOMBIANO</strong></td>
+                            <td id="peso-compra">Consultando...</td>
+                            <td id="peso-venta">Consultando...</td>
+                            <td>
+                                <a href="https://wa.me/573118756267?text=Hola, deseo cotizar Pesos Colombianos" 
+                                   class="btn-cotizar" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> COTIZAR
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>DÓLAR</strong></td>
+                            <td id="dolar-compra">Consultando...</td>
+                            <td id="dolar-venta">Consultando...</td>
+                            <td>
+                                <a href="https://wa.me/573118756267?text=Hola, deseo cotizar Dólares" 
+                                   class="btn-cotizar" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> COTIZAR
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>EURO</strong></td>
+                            <td id="euro-compra">Consultando...</td>
+                            <td id="euro-venta">Consultando...</td>
+                            <td>
+                                <a href="https://wa.me/573118756267?text=Hola, deseo cotizar Euros" 
+                                   class="btn-cotizar" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> COTIZAR
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="loading" id="loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Consultando precios promedio...
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="servicios-section">
+        <div class="container">
+            <h2 class="section-title">NUESTROS SERVICIOS</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Compra y Venta Profesional de Divisas</h3>
+                    <p>Cumplimos con todas las normas legales vigentes para la compra y venta profesional de divisas. Somos una empresa comprometida con el desarrollo de la región.</p>
+                </div>
+                <div class="servicio-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Asesoría en Compra y Venta de Divisas</h3>
+                    <p>Asesoramos a todo tipo de empresas legalmente constituidas, en el correcto cambio legal de sus divisas de manera segura en Colombia.</p>
+                </div>
+                <div class="servicio-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Asesoría para la Inversión en Divisas</h3>
+                    <p>Brindamos asesoría profesional en todo lo relacionado con el manejo de divisas, a empresarios, estudiantes, turistas y extranjeros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestra Empresa -->
+    <section id="nuestra-empresa" class="empresa-section">
+        <div class="container">
+            <h2 class="section-title">NUESTRA EMPRESA</h2>
+            <div class="empresa-menu">
+                <button class="empresa-tab active" data-tab="normatividad">Normatividad</button>
+                <button class="empresa-tab" data-tab="politicas">Políticas de Protección de Datos</button>
+                <button class="empresa-tab" data-tab="sarlaft">SARLAFT-FPADM</button>
+            </div>
+            
+            <div class="empresa-content">
+                <div id="normatividad" class="tab-content active">
+                    <h3>Normatividad</h3>
+                    <div class="normatividad-content">
+                        <p>En Cambios Isabella cumplimos estrictamente con toda la normatividad vigente en Colombia para la compra y venta de divisas. Nuestra operación se rige bajo las siguientes normativas:</p>
+                        
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-gavel"></i> Resolución Externa de la Junta Directiva del Banco de la República</h4>
+                            <p>Normatividad emitida por el Banco de la República de Colombia que regula las operaciones cambiarias y el mercado de divisas en el país.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-file-contract"></i> Circular Externa de la Superintendencia Financiera</h4>
+                            <p>Disposiciones de la Superintendencia Financiera de Colombia relacionadas con el Sistema de Administración de Riesgo de Lavado de Activos y Financiamiento del Terrorismo (SARLAFT).</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-shield-alt"></i> Ley 155 de 1959</h4>
+                            <p>Estatuto cambiario que establece el régimen de cambios internacionales y las normas para las operaciones de compra y venta de divisas.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-balance-scale"></i> Decreto 1735 de 2019</h4>
+                            <p>Reglamenta la Ley 155 de 1959 y establece los procedimientos para las operaciones cambiarias en Colombia.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-university"></i> Resoluciones de la Unidad de Información y Análisis Financiero (UIAF)</h4>
+                            <p>Normativas relacionadas con la prevención y control del lavado de activos y financiamiento del terrorismo, incluyendo reportes y declaraciones obligatorias.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-building"></i> Normatividad de la DIAN</h4>
+                            <p>Disposiciones de la Dirección de Impuestos y Aduanas Nacionales relacionadas con las operaciones cambiarias y reportes tributarios.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-id-card"></i> Ley 1581 de 2012 - Protección de Datos Personales</h4>
+                            <p>Ley de Habeas Data que regula el tratamiento de datos personales en Colombia, garantizando la privacidad y protección de la información de nuestros clientes.</p>
+                        </div>
+
+                        <div class="normativa-item">
+                            <h4><i class="fas fa-lock"></i> Decreto 1377 de 2013</h4>
+                            <p>Reglamentación parcial de la Ley 1581 de 2012 sobre protección de datos personales.</p>
+                        </div>
+
+                        <div class="alert-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p><strong>Importante:</strong> Todas nuestras operaciones se realizan dentro del marco legal establecido, cumpliendo con los reportes y declaraciones exigidas por las autoridades competentes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="politicas" class="tab-content">
+                    <h3>Políticas de Protección de Datos</h3>
+                    <div class="politicas-content">
+                        <p>En Cambios Isabella nos comprometemos a proteger la privacidad y confidencialidad de los datos personales de nuestros clientes, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+                        
+                        <h4>1. Responsable del Tratamiento</h4>
+                        <p>Cambios Isabella es responsable del tratamiento de los datos personales que se recopilen en el desarrollo de nuestras actividades comerciales.</p>
+
+                        <h4>2. Finalidad del Tratamiento</h4>
+                        <p>Los datos personales serán utilizados para:</p>
+                        <ul>
+                            <li>Gestionar y procesar las operaciones de compra y venta de divisas</li>
+                            <li>Cumplir con las obligaciones legales y regulatorias</li>
+                            <li>Brindar atención al cliente y soporte</li>
+                            <li>Realizar reportes y declaraciones ante autoridades competentes</li>
+                            <li>Enviar información comercial y promocional (con consentimiento previo)</li>
+                        </ul>
+
+                        <h4>3. Derechos del Titular</h4>
+                        <p>Los titulares de los datos personales tienen derecho a:</p>
+                        <ul>
+                            <li>Conocer, actualizar y rectificar sus datos personales</li>
+                            <li>Solicitar prueba de la autorización otorgada</li>
+                            <li>Revocar la autorización y/o solicitar la supresión del dato</li>
+                            <li>Acceder de forma gratuita a sus datos personales</li>
+                            <li>Presentar quejas ante la Superintendencia de Industria y Comercio</li>
+                        </ul>
+
+                        <h4>4. Procedimiento para Ejercer Derechos</h4>
+                        <p>Para ejercer sus derechos, puede contactarnos a través de:</p>
+                        <ul>
+                            <li>Correo electrónico: grisbecebar@hotmail.com</li>
+                            <li>WhatsApp: +57 311 875 6267</li>
+                            <li>Dirección: Cl 7 4-96 Nuevo Escobal</li>
+                        </ul>
+
+                        <h4>5. Medidas de Seguridad</h4>
+                        <p>Implementamos medidas técnicas, humanas y administrativas para proteger los datos personales contra pérdida, alteración, acceso no autorizado o uso indebido.</p>
+
+                        <h4>6. Transferencia y Transmisión de Datos</h4>
+                        <p>Sus datos personales solo serán compartidos cuando sea necesario para cumplir con obligaciones legales o cuando haya autorización expresa del titular.</p>
+
+                        <h4>7. Vigencia</h4>
+                        <p>Los datos personales serán conservados mientras sean necesarios para las finalidades para las cuales fueron recopilados y durante los plazos establecidos por la ley.</p>
+                    </div>
+                </div>
+
+                <div id="sarlaft" class="tab-content">
+                    <h3>SARLAFT-FPADM</h3>
+                    <div class="sarlaft-content">
+                        <p>Cambios Isabella ha implementado el <strong>Sistema de Administración de Riesgo de Lavado de Activos y Financiamiento del Terrorismo (SARLAFT)</strong> y el <strong>Programa de Prevención y Detección de Financiamiento de Proliferación de Armas de Destrucción Masiva (FPADM)</strong>, conforme a la normatividad vigente.</p>
+
+                        <h4>¿Qué es el SARLAFT?</h4>
+                        <p>El SARLAFT es un sistema integral de gestión de riesgos diseñado para prevenir, detectar y controlar operaciones relacionadas con lavado de activos y financiamiento del terrorismo.</p>
+
+                        <h4>Componentes del SARLAFT</h4>
+                        <div class="componentes-grid">
+                            <div class="componente-card">
+                                <i class="fas fa-user-shield"></i>
+                                <h5>Oficial de Cumplimiento</h5>
+                                <p>Designación de un profesional responsable de la implementación y supervisión del sistema.</p>
+                            </div>
+                            <div class="componente-card">
+                                <i class="fas fa-clipboard-check"></i>
+                                <h5>Politicas y Procedimientos</h5>
+                                <p>Documentación de políticas, procedimientos y controles internos.</p>
+                            </div>
+                            <div class="componente-card">
+                                <i class="fas fa-user-check"></i>
+                                <h5>Conocimiento del Cliente</h5>
+                                <p>Procesos de identificación, verificación y conocimiento de nuestros clientes.</p>
+                            </div>
+                            <div class="componente-card">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h5>Gestión de Riesgos</h5>
+                                <p>Identificación, evaluación y control de riesgos de LA/FT.</p>
+                            </div>
+                            <div class="componente-card">
+                                <i class="fas fa-chart-bar"></i>
+                                <h5>Monitoreo y Control</h5>
+                                <p>Seguimiento continuo de operaciones y detección de transacciones inusuales.</p>
+                            </div>
+                            <div class="componente-card">
+                                <i class="fas fa-file-alt"></i>
+                                <h5>Reportes y Declaraciones</h5>
+                                <p>Reportes a la UIAF y otras autoridades competentes cuando corresponda.</p>
+                            </div>
+                        </div>
+
+                        <h4>FPADM - Programa de Prevención de Financiamiento de Proliferación</h4>
+                        <p>El FPADM es un programa complementario que busca prevenir y detectar operaciones relacionadas con el financiamiento de la proliferación de armas de destrucción masiva, cumpliendo con las resoluciones del Consejo de Seguridad de las Naciones Unidas.</p>
+
+                        <h4>Nuestro Compromiso</h4>
+                        <p>En Cambios Isabella:</p>
+                        <ul>
+                            <li>Implementamos y mantenemos actualizado nuestro SARLAFT-FPADM</li>
+                            <li>Capacitamos continuamente a nuestro personal</li>
+                            <li>Realizamos verificaciones en listas restrictivas</li>
+                            <li>Cumplimos con todas las obligaciones de reporte</li>
+                            <li>Cooperamos con las autoridades competentes</li>
+                        </ul>
+
+                        <div class="alert-box success">
+                            <i class="fas fa-check-circle"></i>
+                            <p><strong>Certificación:</strong> Nuestro sistema SARLAFT-FPADM cumple con todos los estándares establecidos por la Superintendencia Financiera de Colombia y las autoridades competentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Noticias -->
+    <section id="noticias" class="noticias-section">
+        <div class="container">
+            <h2 class="section-title">NOTICIAS Y RECURSOS</h2>
+            <p class="section-subtitle">Enlaces a fuentes oficiales de información sobre normatividad, economía y finanzas</p>
+            <div class="noticias-grid">
+                <a href="https://www.infolaft.com/" target="_blank" class="noticia-card">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Infolaft</h3>
+                    <p>Información sobre SAGRILAFT, PTEE, SARLAFT y prevención de lavado de activos</p>
+                </a>
+                <a href="https://www.uiaf.gov.co/" target="_blank" class="noticia-card">
+                    <i class="fas fa-university"></i>
+                    <h3>UIAF</h3>
+                    <p>Unidad de Información y Análisis Financiero - Prevención LA/FT</p>
+                </a>
+                <a href="https://www.dian.gov.co/" target="_blank" class="noticia-card">
+                    <i class="fas fa-building"></i>
+                    <h3>DIAN</h3>
+                    <p>Dirección de Impuestos y Aduanas Nacionales</p>
+                </a>
+                <a href="https://www.banrep.gov.co/es" target="_blank" class="noticia-card">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Banco de la República</h3>
+                    <p>Banco Central de Colombia - Política monetaria y cambiaria</p>
+                </a>
+                <a href="https://www.eltiempo.com/" target="_blank" class="noticia-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>El Tiempo</h3>
+                    <p>Noticias de actualidad económica y financiera</p>
+                </a>
+                <a href="https://www.portafolio.co/" target="_blank" class="noticia-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Portafolio</h3>
+                    <p>Noticias de economía, negocios y finanzas</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto-section">
+        <div class="container">
+            <h2 class="section-title">CONTÁCTANOS</h2>
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <div class="contacto-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Cl 7 4-96 Nuevo Escobal</p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/573118756267" target="_blank">+57 311 875 6267</a></p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Correo Electrónico</h4>
+                            <p><a href="mailto:grisbecebar@hotmail.com">grisbecebar@hotmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 8:00 AM - 6:00 PM<br>Sábados: 8:00 AM - 12:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacto-form">
+                    <div class="form-header">
+                        <h3><i class="fas fa-paper-plane"></i> Envíanos un Mensaje</h3>
+                        <p>Estamos aquí para ayudarte. Completa el formulario y te responderemos pronto.</p>
+                    </div>
+                    <form id="contactForm" action="https://formspree.io/f/mwpwgodv" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre"><i class="fas fa-user"></i> Nombre Completo</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="asunto"><i class="fas fa-tag"></i> Asunto</label>
+                            <select id="asunto" name="asunto" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="cotizacion">Cotización de Divisas</option>
+                                <option value="consulta">Consulta General</option>
+                                <option value="servicios">Información de Servicios</option>
+                                <option value="empresa">Información Empresarial</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje"><i class="fas fa-comment-alt"></i> Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="acepto" name="acepto" required>
+                            <label for="acepto">Acepto el uso y tratamiento de datos personales según la política de privacidad</label>
+                        </div>
+                        <div id="form-message" class="form-message" style="display: none;"></div>
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span id="submitText"><i class="fas fa-paper-plane"></i> ENVIAR MENSAJE</span>
+                            <span id="submitLoader" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Enviando...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cambios Isabella</h3>
+                    <p>Más seguridad, más confianza, más para ti</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nuestra-empresa">Nuestra Empresa</a></li>
+                        <li><a href="#noticias">Noticias</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#nuestra-empresa" onclick="mostrarTab('normatividad')">Normatividad</a></li>
+                        <li><a href="#nuestra-empresa" onclick="mostrarTab('politicas')">Políticas de Datos</a></li>
+                        <li><a href="#nuestra-empresa" onclick="mostrarTab('sarlaft')">SARLAFT-FPADM</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Cl 7 4-96 Nuevo Escobal</p>
+                    <p><a href="https://wa.me/573118756267" target="_blank">+57 311 875 6267</a></p>
+                    <p><a href="mailto:grisbecebar@hotmail.com">grisbecebar@hotmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cambios Isabella. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/573118756267?text=Hola, necesito información sobre cambio de divisas" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+    
+    <!-- Chatbase Widget -->
+    <script>
+        (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="g7YyBDaEoDmqv2kph_6j_";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+</body>
+</html>
+
